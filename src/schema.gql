@@ -1,0 +1,80 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input AddGpsPositionInput {
+  latitude: Float!
+  longitude: Float!
+  vehicleId: Float!
+}
+
+type AuthResponse {
+  token: String!
+  user: User!
+}
+
+input CreateVehicleInput {
+  brand: String!
+  model: String!
+  plate: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type GpsPosition {
+  id: ID!
+  latitude: Float!
+  longitude: Float!
+  recordedAt: DateTime!
+  vehicleId: ID!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  addGpsPosition(input: AddGpsPositionInput!): GpsPosition!
+  createVehicle(input: CreateVehicleInput!): Vehicle!
+  login(input: LoginInput!): AuthResponse!
+  register(input: RegisterInput!): AuthResponse!
+}
+
+type Query {
+  hello: String!
+  vehicle(id: Int!): Vehicle!
+  vehicleHistory(vehicleId: Int!): [GpsPosition!]!
+  vehicles: [Vehicle!]!
+}
+
+input RegisterInput {
+  email: String!
+  name: String!
+  password: String!
+}
+
+type User {
+  createdAt: DateTime!
+  email: String!
+  id: ID!
+  name: String!
+  role: UserRole!
+}
+
+enum UserRole {
+  ADMIN
+  OPERATOR
+}
+
+type Vehicle {
+  active: Boolean!
+  brand: String!
+  createdAt: DateTime!
+  id: ID!
+  model: String!
+  plate: String!
+}
