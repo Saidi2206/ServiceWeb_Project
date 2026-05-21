@@ -13,10 +13,29 @@ type AuthResponse {
   user: User!
 }
 
+input CreateIncidentInput {
+  description: String!
+  location: String!
+  title: String!
+  type: IncidentType!
+}
+
+input CreateNotificationInput {
+  message: String!
+  title: String!
+  userId: Int
+}
+
 input CreateVehicleInput {
   brand: String!
   model: String!
   plate: String!
+}
+
+input CreateZoneInput {
+  latitude: Float!
+  longitude: Float!
+  name: String!
 }
 
 """
@@ -32,6 +51,30 @@ type GpsPosition {
   vehicleId: ID!
 }
 
+type Incident {
+  createdAt: DateTime!
+  description: String!
+  id: ID!
+  location: String!
+  status: IncidentStatus!
+  title: String!
+  type: IncidentType!
+  updatedAt: DateTime!
+}
+
+enum IncidentStatus {
+  IN_PROGRESS
+  REPORTED
+  RESOLVED
+}
+
+enum IncidentType {
+  ACCIDENT
+  CLOSED_ROAD
+  TRAFFIC_JAM
+  WORKS
+}
+
 input LoginInput {
   email: String!
   password: String!
@@ -39,22 +82,60 @@ input LoginInput {
 
 type Mutation {
   addGpsPosition(input: AddGpsPositionInput!): GpsPosition!
+  createIncident(input: CreateIncidentInput!): Incident!
+  createNotification(input: CreateNotificationInput!): Notification!
   createVehicle(input: CreateVehicleInput!): Vehicle!
+  createZone(input: CreateZoneInput!): Zone!
   login(input: LoginInput!): AuthResponse!
+  markNotificationAsRead(id: Int!): Notification!
   register(input: RegisterInput!): AuthResponse!
+  updateDensity(input: UpdateDensityInput!): Zone!
+  updateIncidentStatus(input: UpdateIncidentStatusInput!): Incident!
+}
+
+type Notification {
+  createdAt: DateTime!
+  id: ID!
+  isRead: Boolean!
+  message: String!
+  title: String!
+  userId: Float!
 }
 
 type Query {
+  congestedZones: [Zone!]!
   hello: String!
+  incident(id: Int!): Incident!
+  incidents: [Incident!]!
+  notifications: [Notification!]!
+  userNotifications(userId: Int!): [Notification!]!
   vehicle(id: Int!): Vehicle!
   vehicleHistory(vehicleId: Int!): [GpsPosition!]!
   vehicles: [Vehicle!]!
+  zone(id: Int!): Zone!
+  zones: [Zone!]!
 }
 
 input RegisterInput {
   email: String!
   name: String!
   password: String!
+}
+
+enum TrafficLevel {
+  HIGH
+  LOW
+  MEDIUM
+}
+
+input UpdateDensityInput {
+  density: Float!
+  zoneId: Float!
+}
+
+input UpdateIncidentStatusInput {
+  id: Float!
+  status: IncidentStatus!
 }
 
 type User {
@@ -77,4 +158,14 @@ type Vehicle {
   id: ID!
   model: String!
   plate: String!
+}
+
+type Zone {
+  createdAt: DateTime!
+  density: Float!
+  id: ID!
+  latitude: Float!
+  level: TrafficLevel!
+  longitude: Float!
+  name: String!
 }
