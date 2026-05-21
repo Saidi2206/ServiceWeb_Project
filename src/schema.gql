@@ -104,9 +104,11 @@ type Notification {
 
 type Query {
   congestedZones: [Zone!]!
+  getAllUsers: [User!]!
   hello: String!
   incident(id: Int!): Incident!
   incidents: [Incident!]!
+  me: User!
   notifications: [Notification!]!
   userNotifications(userId: Int!): [Notification!]!
   vehicle(id: Int!): Vehicle!

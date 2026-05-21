@@ -41,4 +41,10 @@ export class AuthService {
   async findById(id: number) {
     return this.userRepository.findOne({ where: { id } });
   }
+  
+  async findAll(): Promise<User[]> {
+  return this.userRepository.find({
+    select: ['id', 'name', 'email', 'role', 'createdAt'],
+  });
+}
 }
